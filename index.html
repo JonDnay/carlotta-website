@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>珂莱塔 · 欧泊画廊 | 鸣潮冰系主C</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            font-family: 'Segoe UI', 'Poppins', 'Cinema', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" opacity="0.08"><path fill="none" stroke="%2388ddff" stroke-width="1.2" d="M200,100 L220,150 L180,150 Z M400,250 L430,320 L370,320 Z M650,500 L690,580 L610,580 Z M120,700 L160,780 L80,780 Z M550,900 L590,980 L510,980 Z M300,1050 L340,1120 L260,1120 Z"/><circle cx="500" cy="200" r="4" fill="%2388ddff"/><circle cx="120" cy="400" r="3" fill="%23aaffff"/><circle cx="680" cy="700" r="5" fill="%23ccffff"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gallery-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(12, 20, 30, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 68px;
+            border: 1px solid rgba(100, 200, 255, 0.4);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(210, 230, 255, 0.1);
+            padding: 2rem 1.8rem;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .title-section h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #fff5e6, #bbddff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .sub {
+            color: #b8d4ff;
+            font-size: 1rem;
+            margin-top: 8px;
+            border-top: 1px dashed rgba(120,180,255,0.4);
+            display: inline-block;
+            padding-top: 8px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .gallery-item {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(210, 180, 255, 0.3);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -10px black, 0 0 0 2px #ffd966, 0 0 18px #ffaa88;
+        }
+
+        .gallery-item a {
+            text-decoration: none;
+            display: block;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .gallery-item img:hover {
+            filter: brightness(1.08) contrast(1.05);
+        }
+
+        .img-caption {
+            text-align: center;
+            padding: 10px 5px;
+            font-size: 0.85rem;
+            color: #ccdeff;
+            background: rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,215,150,0.3);
+        }
+
+        .instruction {
+            text-align: center;
+            color: #9bb9df;
+            font-size: 0.9rem;
+            margin: 25px 0 10px;
+            padding: 12px;
+            border-top: 1px solid rgba(100, 180, 255, 0.3);
+            border-bottom: 1px solid rgba(100, 180, 255, 0.3);
+        }
+
+        .footer-badge {
+            text-align: center;
+            margin-top: 20px;
+            background: rgba(0,0,0,0.5);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 6px 24px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #ffddbb;
+        }
+
+        @media (max-width: 680px) {
+            .image-grid {
+                gap: 1rem;
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            .gallery-container {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="gallery-container">
+    <div class="title-section">
+        <h1>✦ 欧泊之辉 · 珂莱塔 ✦</h1>
+        <div class="sub">「璀璨即凋零，死亡即美学」</div>
+    </div>
+
+    <div class="image-grid">
+        <!-- 图片1：clt1.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt1.jpg" alt="珂莱塔 1" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%231%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 冰晶礼装</div>
+            </a>
+        </div>
+        <!-- 图片2：clt2.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt2.jpg" alt="珂莱塔 2" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%232%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 欧泊之瞳</div>
+            </a>
+        </div>
+        <!-- 图片3：clt3.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt3.jpg" alt="珂莱塔 3" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%233%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 双枪舞步</div>
+            </a>
+        </div>
+        <!-- 图片4：clt4.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt4.jpg" alt="珂莱塔 4" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%234%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 贵族清道夫</div>
+            </a>
+        </div>
+        <!-- 图片5：clt5.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt5.jpg" alt="珂莱塔 5" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%235%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 致死以终</div>
+            </a>
+        </div>
+        <!-- 图片6：clt6.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt6.jpg" alt="珂莱塔 6" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%236%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 晶枪华尔兹</div>
+            </a>
+        </div>
+        <!-- 图片7：clt7.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt7.jpg" alt="珂莱塔 7" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%237%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 欧泊之花</div>
+            </a>
+        </div>
+        <!-- 图片8：clt8.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt8.jpg" alt="珂莱塔 8" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%238%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 清道夫秘影</div>
+            </a>
+        </div>
+        <!-- 图片9：clt9.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt9.jpg" alt="珂莱塔 9" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%239%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 死亡美学</div>
+            </a>
+        </div>
+        <!-- 图片10：clt10.jpg -->
+        <div class="gallery-item">
+            <a href="profile.html">
+                <img src="clt10.jpg" alt="珂莱塔 10" title="柯莱塔"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23213245%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2399ccff%22%20font-size%3D%2218%22%3E珂莱塔%2310%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <div class="img-caption">柯莱塔 · 美神降临</div>
+            </a>
+        </div>
+    </div>
+
+    <div class="instruction">
+        ✨ 鼠标悬停任意图片显示「柯莱塔」 ✨ &nbsp;&nbsp;|&nbsp;&nbsp;
+        💎 点击图片进入「莫塔里家族」完整档案 💎
+    </div>
+    <div class="footer-badge">
+        ❄️ 欧泊二小姐 · 十种绝美瞬间 ❄️
+    </div>
+</div>
+</body>
+</html>
